@@ -10,6 +10,8 @@ blood test .
 BLOOD_NO_VERDICT_CACHE=1 blood test . --release --guard
 git diff --exit-code HEAD -- package.lock
 git diff --check
+git diff --cached --check
+git diff --check origin/main...HEAD
 ```
 
 Blood 0.0.27 does not have a formatter. After committing, run `python3 -B scripts/check-readme.py --local` to test the committed README in a separate project against a disposable Git copy. Run `python3 -B scripts/check-readme.py --public` from a clean copy of a pushed commit to repeat it against the canonical GitHub URL with a fresh package cache. A candidate check does not verify a release.

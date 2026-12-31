@@ -47,11 +47,20 @@ jobs:
           blood check --frozen
           git diff --exit-code HEAD -- package.lock
 
-      - name: Lint and check whitespace
+      - name: Lint
+        run: blood lint
+
+      - name: Check whitespace
+        shell: bash
+        env:
+          DIFF_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
-          blood lint
           # Blood 0.0.27 has no formatter.
-          git diff --check HEAD^ HEAD
+          if [[ ! "$DIFF_BASE" =~ ^[0-9a-f]{40}$ || "$DIFF_BASE" == 0000000000000000000000000000000000000000 ]]; then
+            echo 'Cannot check whitespace: the event did not provide a usable base commit.' >&2
+            exit 1
+          fi
+          git diff --check "$DIFF_BASE" HEAD --
 
       - name: Tests
         run: |

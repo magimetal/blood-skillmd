@@ -48,8 +48,10 @@ def main():
         url = URL
         if args.local:
             bare = folder / "source.git"
-            git("clone", "--quiet", "--bare", "--no-local", str(ROOT), str(bare))
             url = bare.as_uri()
+            if "%" in url:
+                raise SystemExit("Blood 0.0.27 cannot use this local Git URL; set TMPDIR without spaces or special characters")
+            git("clone", "--quiet", "--bare", "--no-local", str(ROOT), str(bare))
             manifest = manifest.replace(URL, url)
             env["BLOOD_PKG_ALLOW_LOCAL"] = "1"
 

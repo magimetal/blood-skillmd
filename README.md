@@ -4,7 +4,7 @@ List skills in an editor, CLI or agent. Parse an unsaved buffer or scan director
 
 ## Install
 
-The supported compiler is Blood 0.0.27. There is no standalone release or tag yet. To try a candidate, save this as `package.blood` in an empty directory outside a workspace. Replace `FULL_COMMIT_SHA` with the full commit ID of a reviewed candidate on GitHub, then run `blood pkg lock`. The package is at the repository root.
+The supported compiler is Blood 0.0.27. Save this as `package.blood` in an empty directory outside a workspace. Replace the revision placeholder with the full commit ID you want to use from GitHub, then run `blood pkg lock`. The package is at the repository root.
 
 ```blood
 Package {
@@ -85,7 +85,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for checks and review guidance.
 
 ## Source
 
-Moved from [`magimetal/magi-code-blood`, `packages/skillmd`, commit `34cac788c7e3d46047ad9b98380c30e732ece350`](https://github.com/magimetal/magi-code-blood/tree/34cac788c7e3d46047ad9b98380c30e732ece350/packages/skillmd). That package was originally extracted from `packages/app/skills.blood`. The move is tracked in [magi-code-blood #124](https://github.com/magimetal/magi-code-blood/issues/124).
+Moved from [`magimetal/magi-code-blood`, `packages/skillmd`, commit `34cac788c7e3d46047ad9b98380c30e732ece350`](https://github.com/magimetal/magi-code-blood/tree/34cac788c7e3d46047ad9b98380c30e732ece350/packages/skillmd). That package was originally extracted from `packages/app/skills.blood`. The move is tracked in [magi-code-blood #124](https://github.com/magimetal/magi-code-blood/issues/124). See the [Magi Code package catalog](https://github.com/magimetal/magi-code-blood#reusable-blood-packages) for the other reusable libraries.
 
 ## License
 
