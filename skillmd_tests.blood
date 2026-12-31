@@ -57,6 +57,12 @@ test "reject missing, incomplete or malformed front matter" {
     assert parse(bytes.view_of(), path).is_some()
 }
 
+test "front matter decodes quoted fields from the borrowed source" {
+    let doc = "---\nname: 'a'\ndescription: \"  line\\nnext  \"\n---\n"
+    let path = "a/SKILL.md"
+    assert parse(doc, path) == .Some(Metadata { name: "a", description: "line\nnext", path })
+}
+
 test "YAML limits apply even to ignored fields" {
     let deep = std.text.repeat("[", 17)
     let close = std.text.repeat("]", 17)

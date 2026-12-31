@@ -35,8 +35,8 @@ jobs:
           archive="$install_dir/blood.tar.gz"
           curl --disable --fail --silent --show-error --location --retry 3 \
             --proto '=https' --proto-redir '=https' --output "$archive" \
-            https://github.com/anomalyco/blood/releases/download/v0.0.27/blood-0.0.27-macos-arm64.tar.gz
-          printf '%s  %s\n' cc95dee3f8a31e936fe7514a99278d6b0498cbb72079a117b37cb08515e1ce2a "$archive" | shasum -a 256 -c -
+            https://github.com/anomalyco/blood/releases/download/v0.0.29/blood-0.0.29-macos-arm64.tar.gz
+          printf '%s  %s\n' f9d08c66232ecf20ac9b57653e9556fd1f21e956e72cae2ba7cf829e303e7e86 "$archive" | shasum -a 256 -c -
           tar -xzf "$archive" -C "$install_dir"
           "$install_dir/blood" --version
           printf '%s\n' "$install_dir" >> "$GITHUB_PATH"
@@ -55,7 +55,6 @@ jobs:
         env:
           DIFF_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
-          # Blood 0.0.27 has no formatter.
           if [[ ! "$DIFF_BASE" =~ ^[0-9a-f]{40}$ || "$DIFF_BASE" == 0000000000000000000000000000000000000000 ]]; then
             echo 'Cannot check whitespace: the event did not provide a usable base commit.' >&2
             exit 1

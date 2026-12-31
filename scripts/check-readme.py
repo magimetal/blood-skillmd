@@ -50,7 +50,7 @@ def main():
             bare = folder / "source.git"
             url = bare.as_uri()
             if "%" in url:
-                raise SystemExit("Blood 0.0.27 cannot use this local Git URL; set TMPDIR without spaces or special characters")
+                raise SystemExit("Blood 0.0.29 cannot use this local Git URL; set TMPDIR without spaces or special characters")
             git("clone", "--quiet", "--bare", "--no-local", str(ROOT), str(bare))
             manifest = manifest.replace(URL, url)
             env["BLOOD_PKG_ALLOW_LOCAL"] = "1"
@@ -81,17 +81,17 @@ def main():
             raise SystemExit(f"Unexpected source or grants in the README consumer lock:\n{locked}")
         print(locked, end="", flush=True)
 
-        # A source-free app dependency must not resolve from this project.
-        extra = 'deps: [Dep { name: "magi.app" }, '
+        # A source-free unknown dependency must not resolve from this project.
+        extra = 'deps: [Dep { name: "skillmd_readme_missing_dependency" }, '
         package.write_text(manifest.replace("deps: [", extra, 1), encoding="utf-8")
         try:
             blood("pkg", "lock", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         except subprocess.CalledProcessError as error:
-            print(f"App-dependency negative control (exit {error.returncode}): {error.output}", flush=True)
-            if "magi.app" not in error.output:
+            print(f"Unknown-dependency negative control (exit {error.returncode}): {error.output}", flush=True)
+            if "skillmd_readme_missing_dependency" not in error.output:
                 raise
         else:
-            raise SystemExit("Unexpectedly resolved magi.app in the independent project")
+            raise SystemExit("Unexpectedly resolved skillmd_readme_missing_dependency in the independent project")
         package.write_text(manifest, encoding="utf-8")
         blood("pkg", "lock")
         if lock.read_text(encoding="utf-8") != locked:

@@ -55,11 +55,11 @@ priv fn parse_fields(input: [u8], name: str) -> Option<(str, str)> {
     let src = front_matter(input)?
     let scratch = yaml.ParseScratch.new()
     let doc = yaml.Doc.new()
-    let .Ok(_) = try yaml.Doc.parse_view_into_with(src, yaml.Options {
+    let .Ok(_) = try yaml.Doc.parse_view_into(mut doc, src, mut scratch, yaml.Options {
         max_input_bytes: HEADER_BYTES, max_depth: 16, max_nodes: 512,
         max_alias_expansions: 16, max_decoded_bytes: HEADER_BYTES,
         allow_duplicate_keys: false, validate_aliases: true,
-    }, mut scratch, mut doc) else { return .None }
+    }) else { return .None }
     let root = doc.root_id()?
     let declared = doc.as_str_with(src, doc.get_with(src, root, "name")?)?
     if declared != name { return .None }
