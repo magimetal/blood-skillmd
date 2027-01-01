@@ -35,7 +35,7 @@ jobs:
           banner=$("$cc" --version)
           printf '%s\n' "$banner"
           if [[ ! "$banner" =~ ^Apple\ clang\ version\ ([0-9]+)\. ]] || (( BASH_REMATCH[1] < 17 )); then
-            echo 'Blood on macOS arm64 requires Apple Clang 17 or newer.' >&2
+            echo 'This CI job requires Apple Clang 17 or newer.' >&2
             exit 1
           fi
           printf 'BLOOD_CC=%s\n' "$cc" >> "$GITHUB_ENV"
