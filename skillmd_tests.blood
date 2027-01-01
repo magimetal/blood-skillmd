@@ -63,6 +63,30 @@ test "front matter decodes quoted fields from the borrowed source" {
     assert parse(doc, path) == .Some(Metadata { name: "a", description: "line\nnext", path })
 }
 
+test "YAML front matter rejects a second document" {
+    // The comment keeps the second YAML start marker from closing the front matter.
+    let doc = "---\nname: a\ndescription: ok\n--- # second document\nname: a\ndescription: other\n---\n"
+    assert parse(doc, "a/SKILL.md").is_none()
+}
+
+test "YAML front matter accepts a standalone document end before the closing delimiter" {
+    let path = "a/SKILL.md"
+    let doc = "---\nname: a\ndescription: ok\n...\n"
+    assert parse(doc, path).is_none()
+    assert parse("$doc---\n", path) == .Some(Metadata { name: "a", description: "ok", path })
+}
+
+test "YAML front matter caps decoded data at 16 KiB even in ignored fields" {
+    let path = "a/SKILL.md"
+    // YAML \L uses two source bytes and decodes to three UTF-8 bytes.
+    let escapes = std.text.repeat("\\L", 5_461)
+    let at_limit = "---\nname: a\ndescription: ok\nextra: \"x$escapes\"\n---\n"
+    let over_limit = "---\nname: a\ndescription: ok\nextra: \"xx$escapes\"\n---\n"
+    assert over_limit.len() < 16_384
+    assert parse(over_limit, path).is_none()
+    assert parse(at_limit, path) == .Some(Metadata { name: "a", description: "ok", path })
+}
+
 test "YAML limits apply even to ignored fields" {
     let deep = std.text.repeat("[", 17)
     let close = std.text.repeat("]", 17)
