@@ -24,8 +24,10 @@ def main():
     mode.add_argument("--public", action="store_true", help="fetch HEAD from the public GitHub URL")
     args = parser.parse_args()
 
-    # Ignore Git URL rewrites, credentials, custom Blood tools and warm caches.
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "BLOOD_"))}
+    # Keep the selected compiler, but ignore Git URL rewrites, credential helpers,
+    # other Blood overrides and the caller's package cache.
+    env = {k: v for k, v in os.environ.items()
+           if k == "BLOOD_CC" or not k.startswith(("GIT_", "BLOOD_"))}
     env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT="0",
                GIT_ALLOW_PROTOCOL="https:file" if args.local else "https", BLOOD_TOOLCHAIN_AUTO="0")
 
@@ -50,7 +52,7 @@ def main():
             bare = folder / "source.git"
             url = bare.as_uri()
             if "%" in url:
-                raise SystemExit("Blood 0.0.29 cannot use this local Git URL; set TMPDIR without spaces or special characters")
+                raise SystemExit("Blood 0.0.30 cannot use this local Git URL; set TMPDIR without spaces or special characters")
             git("clone", "--quiet", "--bare", "--no-local", str(ROOT), str(bare))
             manifest = manifest.replace(URL, url)
             env["BLOOD_PKG_ALLOW_LOCAL"] = "1"

@@ -4,13 +4,13 @@ List skills in an editor, CLI or agent. Parse an unsaved buffer or scan director
 
 ## Install
 
-The supported compiler is Blood 0.0.29. Save this as `package.blood` in an empty directory outside a workspace. Replace the revision placeholder with the full commit ID you want to use from GitHub, then run `blood pkg lock`. The package is at the repository root.
+The supported compiler is Blood 0.0.30. Save this as `package.blood` in an empty directory outside a workspace. Replace the revision placeholder with the full commit ID you want to use from GitHub, then run `blood pkg lock`. The package is at the repository root.
 
 ```blood
 Package {
     name: "demo"
     entry: "demo.main"
-    toolchain: "0.0.29"
+    toolchain: "0.0.30"
     caps: [.Fs, .Stdio]
     deps: [Dep { name: "skillmd", source: .Git {
         url: "https://github.com/magimetal/blood-skillmd.git"
