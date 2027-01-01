@@ -76,11 +76,12 @@ def main():
         packages = {record["name"]: record for record in records}
         skillmd = packages.get('"skillmd"', {})
         if len(records) != 2 or set(packages) != {'"skillmd"', '"yaml"'} or (
-            skillmd.get("url"), skillmd.get("commit"), skillmd.get("path", '"."'), skillmd.get("caps")
-        ) != (f'"{url}"', f'"{pin}"', '"."', "[.Fs]") or any(
+            skillmd.get("version"), skillmd.get("url"), skillmd.get("commit"),
+            skillmd.get("path", '"."'), skillmd.get("caps")
+        ) != ('"0.1.1"', f'"{url}"', f'"{pin}"', '"."', "[.Fs]") or any(
             key in skillmd for key in ("ref", "test_caps", "allow_ffi", "allow_callbacks")
         ) or ".Env" in locked:
-            raise SystemExit(f"Unexpected source or grants in the README consumer lock:\n{locked}")
+            raise SystemExit(f"Unexpected version, source or grants in the README consumer lock:\n{locked}")
         print(locked, end="", flush=True)
 
         # A source-free unknown dependency must not resolve from this project.
