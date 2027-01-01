@@ -1,8 +1,10 @@
 # Contributing
 
-Use Blood 0.0.30 and work from the repository root. Run these checks before requesting review:
+Use Blood 0.0.30 and work from the repository root.
 
 On macOS arm64, use Apple Clang 17+ or upstream Clang 18+. On Linux arm64, use Clang 18+ and set `BLOOD_CC` if it is not the default compiler. On Debian 12 arm64, use `clang-19` and `lld-19`. Targets other than non-Windows arm64 retain the Clang 16+ floor.
+
+Run these checks before requesting review:
 
 ```sh
 blood pkg fetch
